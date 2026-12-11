@@ -1,0 +1,15 @@
+FROM unclecode/crawl4ai@sha256:385042cba2a216c257ccb77b0135dec5228ee25bf675edbc7487eb155bd5e644
+
+USER root
+COPY patch_crawl4ai_fakeip.py /tmp/patch_crawl4ai_fakeip.py
+COPY patch_crawl4ai_redis.py /tmp/patch_crawl4ai_redis.py
+COPY patch_crawl4ai_upstream_proxy.py /tmp/patch_crawl4ai_upstream_proxy.py
+RUN python /tmp/patch_crawl4ai_fakeip.py \
+    && python /tmp/patch_crawl4ai_redis.py \
+    && python /tmp/patch_crawl4ai_upstream_proxy.py \
+    && python -m py_compile /app/egress_proxy.py \
+    && rm /tmp/patch_crawl4ai_fakeip.py /tmp/patch_crawl4ai_redis.py /tmp/patch_crawl4ai_upstream_proxy.py
+USER appuser
+
+ENV CRAWL4AI_ALLOW_CLASH_FAKEIP=true
+ENV CRAWL4AI_REQUIRE_UPSTREAM_PROXY=true

@@ -1,0 +1,17 @@
+# Hermes policy is intentionally dependency-free. The runtime uses built-in
+# defaults and treats this file as documentation until a stricter parser is
+# needed.
+offline_default: true
+manual_login_only: true
+allow_remote_fallbacks: false
+allowed_local_providers:
+  - local-search-stack
+proxy_url: http://127.0.0.1:7891
+searxng_url: http://127.0.0.1:8899
+crawl4ai_url: http://127.0.0.1:11235
+forbidden_remote_markers:
+  - bing.com
+  - external-reader
+  - firecrawl
+  - tavily
+  - exa.ai

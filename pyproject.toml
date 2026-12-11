@@ -1,0 +1,23 @@
+[project]
+name = "hermes-evidence-engine"
+version = "0.2.0"
+description = "Local-first evidence engine for source-grounded research."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.11"
+dependencies = []
+
+[project.optional-dependencies]
+pdf = ["pypdf"]
+
+[project.scripts]
+hermes = "hermes.cli:main"
+hermes-mcp = "mcp_server.server:main"
+
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["hermes*", "mcp_server*"]

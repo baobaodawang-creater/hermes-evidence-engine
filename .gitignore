@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+.venv/
+.pytest_cache/
+.mypy_cache/
+data/
+.demo/
+dist/
+build/
+*.egg-info/
+.DS_Store
+.env
+.env.*
+stack/.env
+stack/searxng/settings.yml

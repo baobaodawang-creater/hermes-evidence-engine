@@ -1,0 +1,36 @@
+name: hermes-stack
+
+services:
+  searxng:
+    image: searxng/searxng@sha256:d0f6ccf9d3faab5bba07bb6bbeb533c47dd4ace648ed5a0f8830e10eb96b7082
+    container_name: hermes-searxng
+    ports:
+      - "127.0.0.1:8899:8080"
+    volumes:
+      - ./searxng/settings.yml:/etc/searxng/settings.yml:ro
+    environment:
+      SEARXNG_BASE_URL: http://localhost:8899/
+      GRANIAN_HOST: 0.0.0.0
+      GRANIAN_PORT: "8080"
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    restart: unless-stopped
+
+  crawl4ai:
+    build:
+      context: .
+      dockerfile: Dockerfile.crawl4ai
+    image: hermes-crawl4ai:local
+    container_name: hermes-crawl4ai
+    ports:
+      - "127.0.0.1:11235:11235"
+    environment:
+      CRAWL4AI_API_TOKEN: ${CRAWL4AI_API_TOKEN:?set CRAWL4AI_API_TOKEN in stack/.env}
+      GUNICORN_BIND: 0.0.0.0:11235
+      CRAWL4AI_UPSTREAM_PROXY: http://host.docker.internal:${PROXY_PORT:-7891}
+      CRAWL4AI_REQUIRE_UPSTREAM_PROXY: "true"
+      CRAWL4AI_ALLOW_CLASH_FAKEIP: ${CRAWL4AI_ALLOW_CLASH_FAKEIP:-true}
+    extra_hosts:
+      - host.docker.internal:host-gateway
+    shm_size: 1g
+    restart: unless-stopped
