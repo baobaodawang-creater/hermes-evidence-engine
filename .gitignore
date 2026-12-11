@@ -13,3 +13,6 @@ build/
 .env.*
 stack/.env
 stack/searxng/settings.yml
+
+!.env.example
+!**/.env.example
